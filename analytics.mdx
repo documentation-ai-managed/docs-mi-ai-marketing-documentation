@@ -1,0 +1,109 @@
+---
+title: Analytics Dashboard
+description: Gain insights from campaign performance data and analytics
+---
+
+## Analytics Overview
+
+Mi AI Marketing's analytics dashboard provides comprehensive insights into your marketing campaign performance, audience behavior, and ROI measurements. Our AI-powered analytics go beyond basic metrics to deliver actionable intelligence for optimizing your marketing strategy.
+
+## Dashboard Features
+
+<Columns cols={3}>
+  <Card title="Real-Time Metrics" icon="activity" href="#">
+    Monitor campaign performance as it happens with live data updates.
+  </Card>
+  <Card title="Audience Insights" icon="users" href="#">
+    Understand your audience demographics, interests, and behavior patterns.
+  </Card>
+  <Card title="ROI Tracking" icon="dollar-sign" href="#">
+    Calculate return on investment across all marketing channels.
+  </Card>
+</Columns>
+
+<Tabs>
+  <Tab title="Performance Reports" icon="bar-chart">
+    Generate detailed reports on campaign effectiveness and channel performance.
+
+    <Steps>
+      <Step title="Select Time Range" icon="calendar">
+        Choose date ranges from last 7 days to last 12 months.
+      </Step>
+      <Step title="Filter by Channel" icon="filter">
+        Focus on specific channels like email, social, or paid search.
+      </Step>
+      <Step title="Export Data" icon="download">
+        Download reports in CSV, PDF, or Excel formats.
+      </Step>
+    </Steps>
+
+    <CodeGroup tabs="Python,JavaScript">
+      ```python
+import pandas as pd
+from miaimarketing import Analytics
+
+analytics = Analytics(api_key='YOUR_API_KEY')
+
+data = analytics.get_campaign_performance(
+    campaign_id='camp_123',
+    start_date='2023-01-01',
+    end_date='2023-12-31'
+)
+
+df = pd.DataFrame(data)
+print(df.head())
+      ```
+      ```javascript
+const { AnalyticsClient } = require('miaimarketing-sdk');
+
+const analytics = new AnalyticsClient({ apiKey: 'YOUR_API_KEY' });
+
+analytics.getAudienceInsights('campaign_456')
+  .then(data => {
+    console.log('Audience demographics:', data.demographics);
+    console.log('Top interests:', data.interests);
+  })
+  .catch(error => console.error('Analytics error:', error));
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Conversion Tracking" icon="target">
+    Track customer journeys from initial touchpoint to final conversion.
+
+    <Callout kind="info">Set up conversion tracking pixels to measure the complete customer lifecycle value.</Callout>
+  </Tab>
+  <Tab title="Attribution Models" icon="link">
+    Use advanced attribution to understand which marketing touchpoints drive conversions.
+
+    <Expandable title="Attribution Types" default-open="false">
+      First-touch, last-touch, linear, time-decay, and data-driven attribution models available.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Key Metrics
+
+<ExpandableGroup>
+  <Expandable title="Traffic Metrics" default-open="true">
+    Monitor website visits, page views, bounce rates, and session duration to understand user engagement.
+  </Expandable>
+  <Expandable title="Engagement Metrics" default-open="false">
+    Track likes, shares, comments, and time spent on content to measure audience interaction.
+  </Expandable>
+  <Expandable title="Conversion Metrics" default-open="false">
+    Measure leads generated, sales closed, and customer acquisition costs for business impact.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">Create custom dashboards to monitor the metrics most important to your business goals.</Callout>
+
+## Predictive Analytics
+
+| Feature | Description | Use Case |
+|---------|-------------|----------|
+| Churn Prediction | Identify customers likely to stop engaging | Proactive retention campaigns |
+| Lead Scoring | Rate leads by conversion probability | Sales team prioritization |
+| Content Optimization | Recommend best-performing content types | Campaign creative decisions |
+| Budget Allocation | Suggest optimal spend distribution | Resource optimization |
+
+<Callout kind="success">Our predictive analytics can increase campaign effectiveness by up to 40% through data-driven insights.</Callout>

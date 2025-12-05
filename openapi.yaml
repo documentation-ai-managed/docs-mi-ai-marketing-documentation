@@ -1,0 +1,190 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Mi AI Marketing API
+  license:
+    name: MIT
+servers:
+  - url: https://api.miaimarketing.com/v1
+paths:
+  /campaigns:
+    get:
+      summary: List all marketing campaigns
+      operationId: listCampaigns
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paginated array of marketing campaigns
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaigns'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create a new marketing campaign
+      operationId: createCampaign
+      responses:
+        201:
+          description: Campaign created successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /campaigns/{campaignId}:
+    get:
+      summary: Retrieve details of a specific marketing campaign
+      operationId: getCampaign
+      parameters:
+        - name: campaignId
+          in: path
+          required: true
+          description: The unique identifier of the campaign to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Campaign details retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Campaign'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /users:
+    get:
+      summary: List all users in the marketing platform
+      operationId: listUsers
+      parameters:
+        - name: limit
+          in: query
+          description: How many users to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: A paginated array of users
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Users'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Register a new user in the marketing platform
+      operationId: createUser
+      responses:
+        201:
+          description: User registered successfully
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /users/{userId}:
+    get:
+      summary: Retrieve profile information for a specific user
+      operationId: getUser
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          description: The unique identifier of the user to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: User profile retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Campaign:
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        budget:
+          type: number
+          format: float
+        status:
+          type: string
+    Campaigns:
+      type: array
+      items:
+        $ref: '#/components/schemas/Campaign'
+    User:
+      required:
+        - id
+        - email
+      properties:
+        id:
+          type: integer
+          format: int64
+        email:
+          type: string
+        name:
+          type: string
+        role:
+          type: string
+    Users:
+      type: array
+      items:
+        $ref: '#/components/schemas/User'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

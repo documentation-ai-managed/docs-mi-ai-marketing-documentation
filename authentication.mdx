@@ -1,0 +1,142 @@
+---
+title: Authentication
+description: Learn how to authenticate and secure access to Mi AI Marketing APIs
+---
+
+## Overview
+
+Authentication is crucial for securing access to Mi AI Marketing's APIs and ensuring that only authorized users can manage campaigns, access analytics, and perform sensitive operations. Our platform supports multiple authentication methods to accommodate different use cases and security requirements.
+
+## Authentication Methods
+
+<Tabs>
+  <Tab title="API Keys" icon="key">
+    Use API keys for server-to-server authentication in production environments.
+
+    <Steps>
+      <Step title="Generate API Key" icon="plus">
+        Log into your dashboard and navigate to Settings > API Keys to generate a new key.
+      </Step>
+      <Step title="Store Securely" icon="lock">
+        Store your API key securely in environment variables, never in source code.
+      </Step>
+      <Step title="Include in Headers" icon="send">
+        Include the key in Authorization header for all API requests.
+      </Step>
+    </Steps>
+
+    <CodeGroup tabs="cURL,Python,Node.js">
+      ```bash
+curl -X GET \
+  'https://api.miaimarketing.com/v1/campaigns' \
+  -H 'Authorization: Bearer YOUR_API_KEY'
+      ```
+      ```python
+import requests
+
+headers = {
+    'Authorization': 'Bearer YOUR_API_KEY'
+}
+
+response = requests.get('https://api.miaimarketing.com/v1/campaigns', headers=headers)
+      ```
+      ```javascript
+const axios = require('axios');
+
+const config = {
+  headers: {
+    'Authorization': 'Bearer YOUR_API_KEY'
+  }
+};
+
+axios.get('https://api.miaimarketing.com/v1/campaigns', config)
+  .then(response => console.log(response.data));
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="OAuth 2.0" icon="shield">
+    Implement OAuth 2.0 for user-based authentication and delegated access.
+
+    <Callout kind="info">OAuth 2.0 is recommended for applications that need to act on behalf of users without storing their credentials.</Callout>
+
+    <Expandable title="OAuth Flow" default-open="false">
+      1. Redirect users to Mi AI Marketing authorization endpoint
+      2. User grants permissions
+      3. Receive authorization code
+      4. Exchange code for access token
+      5. Use token for API calls
+    </Expandable>
+  </Tab>
+  <Tab title="JWT Tokens" icon="file-text">
+    Use JSON Web Tokens for stateless authentication in distributed systems.
+
+    <CodeGroup tabs="Verification,Usage">
+      ```javascript
+const jwt = require('jsonwebtoken');
+
+const verifyToken = (token) => {
+  try {
+    return jwt.verify(token, process.env.JWT_SECRET);
+  } catch (error) {
+    throw new Error('Invalid token');
+  }
+};
+      ```
+      ```python
+from datetime import datetime, timedelta
+import jwt
+
+def create_token(user_id):
+    payload = {
+        'user_id': user_id,
+        'exp': datetime.utcnow() + timedelta(hours=24)
+    }
+    return jwt.encode(payload, 'secret_key', algorithm='HS256')
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Security Best Practices
+
+<Steps>
+  <Step title="Use HTTPS" icon="lock">
+    Always use HTTPS for all API requests to encrypt data in transit.
+  </Step>
+  <Step title="Rotate Keys Regularly" icon="refresh-cw">
+    Rotate API keys every 90 days and revoke compromised keys immediately.
+  </Step>
+  <Step title="Implement Rate Limiting" icon="clock">
+    Use rate limiting to prevent abuse and ensure fair usage across applications.
+  </Step>
+  <Step title="Monitor Access Logs" icon="eye">
+    Regularly review access logs for suspicious activity and unauthorized attempts.
+  </Step>
+</Steps>
+
+<Callout kind="alert">Never expose API keys in client-side code or public repositories. Use environment variables or secure key management systems.</Callout>
+
+## Token Management
+
+<ExpandableGroup>
+  <Expandable title="Token Expiration" default-open="true">
+    Access tokens expire after 1 hour. Refresh tokens can be used to obtain new access tokens without re-authentication.
+  </Expandable>
+  <Expandable title="Token Revocation" default-open="false">
+    Revoke tokens immediately if you suspect compromise. Use the `/auth/revoke` endpoint to invalidate tokens.
+  </Expandable>
+  <Expandable title="Token Scopes" default-open="false">
+    Define specific permissions for tokens using scopes like `read:campaigns`, `write:analytics`, `admin:users`.
+  </Expandable>
+</ExpandableGroup>
+
+## Troubleshooting Authentication Issues
+
+| Issue | Possible Cause | Solution |
+|-------|----------------|----------|
+| 401 Unauthorized | Invalid or expired token | Generate new token or check expiration |
+| 403 Forbidden | Insufficient permissions | Verify token scopes and user roles |
+| 429 Too Many Requests | Rate limit exceeded | Implement exponential backoff retry |
+| 500 Internal Server Error | Server-side authentication issue | Check service status and contact support |
+
+<Callout kind="tip">Enable debug logging in your application to capture detailed authentication error messages for easier troubleshooting.</Callout>

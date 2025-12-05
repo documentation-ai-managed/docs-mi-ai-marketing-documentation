@@ -1,0 +1,113 @@
+---
+title: Campaign Management
+description: Create and manage AI-powered marketing campaigns effectively
+---
+
+## Campaign Fundamentals
+
+Marketing campaigns are the core of your marketing strategy in Mi AI Marketing. Our AI-powered platform helps you create, optimize, and scale campaigns across multiple channels with intelligent automation and performance insights.
+
+## Creating Campaigns
+
+<Steps>
+  <Step title="Define Objectives" icon="target">
+    Start by clearly defining your campaign goals, target audience, and key performance indicators.
+  </Step>
+  <Step title="AI Campaign Builder" icon="cpu">
+    Use our AI assistant to generate campaign ideas based on your objectives and historical data.
+  </Step>
+  <Step title="Set Budget & Timeline" icon="dollar-sign">
+    Allocate budget across channels and set campaign duration with automatic optimization.
+  </Step>
+  <Step title="Launch & Monitor" icon="play">
+    Launch your campaign and monitor real-time performance with AI-driven adjustments.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="Email Campaigns" icon="mail">
+    Create personalized email campaigns with AI-generated content and optimal send times.
+
+    <CodeGroup tabs="API,SDK">
+      ```bash
+curl -X POST \
+  'https://api.miaimarketing.com/v1/campaigns' \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "type": "email",
+    "name": "Product Launch",
+    "audience": "newsletter_subscribers",
+    "content": {
+      "subject": "Introducing Our New Feature",
+      "body": "AI-generated content here"
+    }
+  }'
+      ```
+      ```javascript
+const MiAIMarketing = require('miaimarketing-sdk');
+
+const client = new MiAIMarketing({ apiKey: 'YOUR_API_KEY' });
+
+await client.campaigns.create({
+  type: 'email',
+  name: 'Holiday Sale',
+  audience: 'active_customers',
+  budget: 2500,
+  content: {
+    subject: 'Special Holiday Offers',
+    template: 'holiday_promo'
+  }
+});
+      ```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Social Media Ads" icon="share-2">
+    Run targeted ads on Facebook, Instagram, and LinkedIn with AI optimization.
+
+    <Callout kind="info">Our AI analyzes engagement patterns to optimize ad creative and targeting for maximum conversions.</Callout>
+  </Tab>
+  <Tab title="Paid Search" icon="search">
+    Manage Google Ads and Bing campaigns with automated bid management.
+
+    <Expandable title="Advanced Targeting" default-open="false">
+      Use AI to identify high-value keywords, optimize bids, and create compelling ad copy that converts.
+    </Expandable>
+  </Tab>
+</Tabs>
+
+## Campaign Optimization
+
+<Columns cols={2}>
+  <Card title="A/B Testing" icon="split" href="#">
+    Test different creatives, headlines, and calls-to-action to find what works best.
+  </Card>
+  <Card title="Dynamic Content" icon="edit" href="#">
+    Personalize campaigns with dynamic content based on user behavior and preferences.
+  </Card>
+</Columns>
+
+<ExpandableGroup>
+  <Expandable title="Performance Metrics" default-open="true">
+    Track impressions, clicks, conversions, cost-per-acquisition, and return on ad spend in real-time.
+  </Expandable>
+  <Expandable title="AI Recommendations" default-open="false">
+    Receive automated suggestions for campaign improvements based on performance data.
+  </Expandable>
+  <Expandable title="Budget Reallocation" default-open="false">
+    Let AI automatically shift budget from underperforming to high-converting campaigns.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">Successful campaigns can achieve up to 300% improvement in conversion rates with AI optimization.</Callout>
+
+## Campaign Analytics
+
+| Metric | Description | Target Range |
+|--------|-------------|--------------|
+| CTR | Click-through rate | `>2%` |
+| CPC | Cost per click | `$<2.50` |
+| CPA | Cost per acquisition | `$<50` |
+| ROAS | Return on ad spend | `>4x` |
+
+<Callout kind="tip">Set up automated alerts for when campaigns exceed budget or fall below performance thresholds.</Callout>
